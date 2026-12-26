@@ -5,8 +5,8 @@ Tek sayfalık statik site. Derleme adımı ve bağımlılığı yok. `main` dal�
 ## Dosyalar
 
 - `index.html`: içerik, paylaşım etiketleri ve yapısal veri
-- `style.css`: tasarım. Renkler dosyanın başında, açık ve koyu tema için birlikte tanımlı
-- `script.js`: tema düğmesi, "Bugün" çizgisi, adres kopyalama ve iletişim formu
+- `style.css`: tasarım, renkler dosyanın başında
+- `script.js`: yıl ve adres kopyalama
 - `404.html`: bulunamayan sayfalar
 - `assets/`: CV, portre, site simgesi ve paylaşım görseli
 
@@ -17,13 +17,7 @@ python3 -m http.server 3000   # http://localhost:3000
 node verify.mjs               # Node 22+ ve Google Chrome gerekir
 ```
 
-Test, altı ekran boyutu ve tema birleşiminde taşma ile kontrastı; ayrıca bağlantıları, formu, 404 sayfasını ve JavaScript kapalı hâli denetler. Ekran görüntüleri `.preview/` klasörüne yazılır.
-
-## İletişim formu
-
-GitHub Pages sunucu kodu çalıştırmaz. Bu yüzden form, ziyaretçinin e-posta uygulamasında hazır bir taslak açar.
-
-Mesajların doğrudan gelmesi için Formspree gibi bir form servisinde hesap açıp verilen adresi `index.html` içindeki `data-endpoint=""` alanına yazın. Form kendiliğinden e-posta alanını gösterir ve doğrudan gönderime geçer.
+Test, beş ekran genişliğinde taşma ile kontrastı; ayrıca bağlantıları, dosyaları, 404 sayfasını ve JavaScript kapalı hâli denetler. Ekran görüntüleri `.preview/` klasörüne yazılır.
 
 ## Adres değişirse
 

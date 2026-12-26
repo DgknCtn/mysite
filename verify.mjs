@@ -9,23 +9,14 @@ import { extname, join, normalize } from 'node:path';
 const chromePath = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const site = import.meta.dirname;
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.pdf': 'application/pdf' };
-const posts = [];
 
-// GitHub Pages gibi /mysite/ altında sunar. /endpoint sayfası formu doğrudan gönderim modunda açar.
+// GitHub Pages gibi /mysite/ altında sunar.
 const server = createServer(async (req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-  if (req.method === 'POST') {
-    let body = '';
-    for await (const chunk of req) body += chunk;
-    posts.push(body);
-    return res.writeHead(path.endsWith('/fail') ? 500 : 200).end('{}');
-  }
-  const mode = path.match(/^\/mysite\/endpoint-(ok|fail)$/)?.[1];
-  const file = mode || path === '/mysite/' ? 'index.html' : normalize(path.replace('/mysite/', ''));
+  const file = path === '/mysite/' ? 'index.html' : normalize(path.replace('/mysite/', ''));
   try {
     if (!path.startsWith('/mysite/') || file.startsWith('..')) throw 0;
-    let data = await readFile(join(site, file));
-    if (mode) data = data.toString().replace('data-endpoint=""', `data-endpoint="/api/${mode}"`);
+    const data = await readFile(join(site, file));
     res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' }).end(data);
   } catch {
     res.writeHead(404, { 'content-type': types['.html'] }).end(await readFile(join(site, '404.html')));
@@ -57,13 +48,13 @@ const send = (method, params = {}, sessionId) => new Promise((resolve, reject) =
   ws.send(JSON.stringify({ id, method, params, sessionId }));
 });
 
-async function open(path, { width = 1280, height = 900, theme = 'light', js = true } = {}) {
+async function open(path, { width = 1280, height = 900, js = true } = {}) {
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
   const cdp = (m, p) => send(m, p, sessionId);
   await cdp('Runtime.enable');
   await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 });
-  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
+  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   if (!js) await cdp('Emulation.setScriptExecutionDisabled', { value: true });
   await cdp('Page.navigate', { url: base + path });
   const evaluate = async (expression) => {
@@ -104,14 +95,14 @@ const contrast = `(() => {
   return bad;
 })()`;
 
-const layouts = [[1440, 'light'], [1280, 'dark'], [768, 'light'], [390, 'light'], [390, 'dark'], [320, 'light']].map(async ([width, theme]) => {
-  const page = await open('/mysite/', { width, theme });
-  const label = `${width}px ${theme}`;
+const layouts = [1440, 1024, 768, 390, 320].map(async (width) => {
+  const page = await open('/mysite/', { width });
+  const label = `${width}px`;
   const wide = await page.evaluate(`[...document.querySelectorAll('body *')].filter(e => e.checkVisibility() && !e.matches('.trap,.skip') && e.getBoundingClientRect().right > innerWidth + 1).map(e => e.tagName + '.' + e.className)`);
   check(`${label}: yatay taşma yok`, !wide.length && await page.evaluate('document.documentElement.scrollWidth <= innerWidth'), wide);
   const bad = await page.evaluate(contrast);
   check(`${label}: kontrast ve yazı boyutu`, !bad.length, bad);
-  await page.shot(`${width}-${theme}`);
+  await page.shot(`${width}`);
 });
 
 const structure = (async () => {
@@ -124,36 +115,22 @@ const structure = (async () => {
   check('paylaşım görseli', og);
   check('yapısal veri', await page.evaluate(`JSON.parse(document.querySelector('[type="application/ld+json"]').textContent).name === 'Doğukan Çetin'`));
   check('tek h1, yinelenen id yok', await page.evaluate(`document.querySelectorAll('h1').length === 1 && new Set([...document.querySelectorAll('[id]')].map(e => e.id)).size === document.querySelectorAll('[id]').length`));
-  check('yazı tipi yüklendi', await page.evaluate(`document.fonts.check('16px Archivo') && [...document.fonts].some(f => f.family.includes('Archivo') && f.status === 'loaded')`));
-  const theme = await page.evaluate(`(() => { const b = document.querySelector('[data-theme-toggle]'); const c = () => getComputedStyle(document.body).backgroundColor; const before = c(); b.click(); return [before !== c(), b.getAttribute('aria-pressed'), localStorage.getItem('theme')]; })()`);
-  check('tema düğmesi', theme[0] && theme[1] === 'true' && theme[2] === 'dark', theme);
-  const empty = await page.evaluate(`(() => { document.querySelector('form').requestSubmit(); return [document.activeElement.id, document.getElementById('ad-hata').textContent, document.getElementById('mesaj-hata').textContent, !!document.getElementById('eposta')]; })()`);
-  check('taslak modu: boş form uyarısı', empty[0] === 'ad' && empty[1] && empty[2] && !empty[3], empty);
-  await page.cdp('Page.enable');
-  const draft = await page.evaluate(`(() => { ad.value = 'Ayşe & Çağrı'; mesaj.value = 'Merhaba,\\nşöyle?'; document.querySelector('form').requestSubmit(); return document.querySelector('[data-form-status]').textContent; })()`);
-  check('taslak modu: gönderim', draft.includes('taslak'), draft);
+  check('yazı tipi yüklendi', await page.evaluate(`document.fonts.check('16px Manrope') && [...document.fonts].some(f => f.family.includes('Manrope') && f.status === 'loaded')`));
+  const copy = await page.evaluate(`(async () => { document.querySelector('[data-copy]').click(); await new Promise(r => setTimeout(r, 300)); return document.querySelector('.status').textContent; })()`);
+  check('adres kopyalama geri bildirim veriyor', /kopyala/i.test(copy), copy);
 })();
-
-const direct = ['ok', 'fail'].map(async (mode) => {
-  const page = await open(`/mysite/endpoint-${mode}`);
-  const invalid = await page.evaluate(`(() => { ad.value = 'Ayşe'; eposta.value = 'hatalı'; mesaj.value = 'Merhaba'; document.querySelector('form').requestSubmit(); return document.getElementById('eposta-hata').textContent; })()`);
-  check(`doğrudan gönderim (${mode}): e-posta denetimi`, invalid.includes('ad@ornek.com'), invalid);
-  const status = await page.evaluate(`(async () => { eposta.value = 'a@ornek.com'; document.querySelector('form').requestSubmit(); const s = document.querySelector('[data-form-status]'); while (s.textContent === 'Gönderiliyor…') await new Promise(r => setTimeout(r, 50)); return [s.textContent, mesaj.value]; })()`);
-  check(`doğrudan gönderim (${mode})`, mode === 'ok' ? status[0].includes('gönderildi') && !status[1] : status[0].includes('gönderilemedi') && status[1] === 'Merhaba', status);
-});
 
 const extras = (async () => {
   const [noJs, lost] = await Promise.all([open('/mysite/', { js: false }), open('/mysite/yok/sayfa', { width: 390 })]);
   await noJs.shot('js-kapali');
-  check('JS kapalıyken form gizli, e-posta görünür', await noJs.evaluate(`!document.querySelector('form').checkVisibility() && document.querySelector('.email').checkVisibility()`));
-  check('404 sayfası biçimli', await lost.evaluate(`getComputedStyle(document.querySelector('.button')).borderRadius === '6px'`));
+  check('JS kapalıyken kopyala düğmesi gizli, e-posta görünür', await noJs.evaluate(`!document.querySelector('[data-copy]').checkVisibility() && document.querySelector('.email').checkVisibility()`));
+  check('404 sayfası biçimli', await lost.evaluate(`getComputedStyle(document.querySelector('.button')).backgroundColor === 'rgb(23, 45, 45)'`));
   await lost.shot('404');
 })();
 
 try {
   await mkdir(join(site, '.preview'), { recursive: true });
-  await Promise.all([...layouts, structure, ...direct, extras]);
-  check('form verisi sunucuya ulaştı', posts.length === 2 && posts.every((p) => p.includes('a@ornek.com') && p.includes('Ayşe')), posts.length);
+  await Promise.all([...layouts, structure, extras]);
   check('JavaScript hatası yok', !errors.length, errors);
 } catch (error) {
   check('test çalıştı', false, error.message);

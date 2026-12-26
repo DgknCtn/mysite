@@ -6,28 +6,23 @@
   <title>Doğukan Çetin | Proje Yönetimi ve PMO, Ankara</title>
   <meta name="description" content="Doğukan Çetin, Ankara'da proje yönetimi ve PMO alanında çalışan elektrik-elektronik mühendisi. Mobil cüzdan ve ödeme projelerinde plan, bütçe, risk ve paydaş yönetimi.">
   <link rel="canonical" href="https://dgknctn.github.io/mysite/">
-  <meta name="theme-color" content="#f3f6f3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d1a17" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f8f9f5">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:url" content="https://dgknctn.github.io/mysite/">
   <meta property="og:title" content="Doğukan Çetin | Proje Yönetimi ve PMO">
-  <meta property="og:description" content="Yazılım projelerini plandan canlıya taşıyorum. Deneyim, yetkinlikler ve CV.">
+  <meta property="og:description" content="Karmaşık projelere net bir yön. Deneyim, yetkinlikler ve CV.">
   <meta property="og:image" content="https://dgknctn.github.io/mysite/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Doğukan Çetin, proje yönetimi ve PMO">
   <meta name="twitter:card" content="summary_large_image">
 
-  <script>
-    document.documentElement.classList.add('js');
-    try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..750&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 
@@ -52,182 +47,215 @@
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="#top">Doğukan Çetin</a>
+      <a class="brand" href="#top" aria-label="Doğukan Çetin, sayfa başı">dç<span>.</span></a>
       <nav aria-label="Ana gezinme">
+        <a href="#yaklasim">Yaklaşım</a>
         <a href="#deneyim">Deneyim</a>
         <a href="#yetkinlikler">Yetkinlikler</a>
-        <a href="#egitim">Eğitim</a>
-        <a href="#iletisim">İletişim</a>
       </nav>
-      <button class="theme" type="button" data-theme-toggle aria-label="Koyu tema" aria-pressed="false">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
-      </button>
+      <a class="button small" href="#iletisim">İletişim</a>
     </div>
   </header>
 
   <main id="icerik" tabindex="-1">
     <section class="hero wrap" aria-labelledby="baslik">
       <div class="hero-copy">
-        <h1 id="baslik">Yazılım projelerini plandan canlıya taşıyorum.</h1>
-        <p class="lead">Ben Doğukan, Ankara’da yaşayan bir elektrik-elektronik mühendisiyim. Innova’nın Proje Yönetim Ofisi’nde mobil cüzdan ve ödeme projelerinin kapsamını, bütçesini, kaynağını ve risklerini yönetiyorum.</p>
+        <p class="hello"><img src="assets/dogukan-cetin.webp" width="56" height="56" alt=""> Merhaba, ben Doğukan Çetin.</p>
+        <h1 id="baslik">Karmaşık projelere <em>net bir yön.</em></h1>
+        <p class="lead">Teknoloji, ekipler ve iş hedefleri arasında köprü kuruyorum. Yazılım projelerini planlamadan canlıya geçişe kadar, bütün resmi görerek yönetiyorum.</p>
         <div class="actions">
-          <a class="button" href="#iletisim">İletişime geçin</a>
-          <a class="button quiet" href="assets/dogukan-cetin-cv.pdf" download>CV’yi indir <span>PDF</span></a>
+          <a class="button" href="#deneyim">Deneyimimi keşfedin</a>
+          <a class="button quiet" href="assets/dogukan-cetin-cv.pdf" download>CV’yi indir</a>
         </div>
       </div>
-      <img class="portrait" src="assets/dogukan-cetin.webp" width="560" height="560" alt="Doğukan Çetin" fetchpriority="high">
+
+      <figure class="hub">
+        <svg viewBox="0 0 520 440" role="img" aria-label="mWallet merkezde; OBP, VPOS, CRM ve Loyalty sistemlerine bağlı">
+          <g class="rings"><circle cx="260" cy="220" r="104"/><circle cx="260" cy="220" r="164"/><circle cx="260" cy="220" r="214"/></g>
+          <g class="links">
+            <path d="M260 220C260 130 200 92 118 92"/>
+            <path d="M260 220C330 220 340 122 408 122"/>
+            <path d="M260 220C190 220 180 326 112 326"/>
+            <path d="M260 220C260 310 320 354 398 354"/>
+          </g>
+          <g class="pulses">
+            <path d="M260 220C260 130 200 92 118 92" pathLength="100"/>
+            <path d="M260 220C330 220 340 122 408 122" pathLength="100"/>
+            <path d="M260 220C190 220 180 326 112 326" pathLength="100"/>
+            <path d="M260 220C260 310 320 354 398 354" pathLength="100"/>
+          </g>
+          <circle class="core" cx="260" cy="220" r="68"/>
+          <text class="core-text" x="260" y="228">mWallet</text>
+          <g class="node"><rect x="56" y="63" width="124" height="58" rx="16"/><text x="118" y="99">OBP</text></g>
+          <g class="node"><rect x="344" y="93" width="128" height="58" rx="16"/><text x="408" y="129">VPOS</text></g>
+          <g class="node"><rect x="50" y="297" width="124" height="58" rx="16"/><text x="112" y="333">CRM</text></g>
+          <g class="node"><rect x="326" y="325" width="144" height="58" rx="16"/><text x="398" y="361">Loyalty</text></g>
+        </svg>
+        <figcaption>Yönettiğim çekirdek platform ve ona bağlı sistemler</figcaption>
+      </figure>
     </section>
 
-    <section class="plan wrap" aria-labelledby="plan-baslik">
-      <div class="plan-panel">
-        <div class="plan-head">
-          <h2 id="plan-baslik">Bir proje yılım böyle geçiyor</h2>
-          <p>Raporlar, hakedişler ve mutabakat belli bir ritimle gelir. Risk ve bağımlılık takibi ise yıl boyu sürer.</p>
-        </div>
-        <div class="chart">
-          <div class="months" aria-hidden="true">
-            <span>Oca</span><span>Şub</span><span>Mar</span><span>Nis</span><span>May</span><span>Haz</span><span>Tem</span><span>Ağu</span><span>Eyl</span><span>Eki</span><span>Kas</span><span>Ara</span>
+    <div class="wrap">
+      <dl class="facts">
+        <div><dt>Proje yönetimi ve iş analizi deneyimi</dt><dd>3+ <span>yıl</span></dd></div>
+        <div><dt>Gereksinimden canlıya takip edilen geliştirme</dt><dd>10+ <span>ürün</span></dd></div>
+        <div><dt>Innova Proje Yönetim Ofisi’nde yürüyen iş</dt><dd>4 <span>proje</span></dd></div>
+        <div><dt>Projenin ihtiyacına uygun yöntem</dt><dd class="words">Agile ve Waterfall</dd></div>
+      </dl>
+    </div>
+
+    <section class="section wrap" id="yaklasim" aria-labelledby="yaklasim-baslik">
+      <div class="heading">
+        <h2 id="yaklasim-baslik">Bir projeyi nasıl yönetiyorum?</h2>
+        <p>Planı görünür, sapmayı erken fark edilir, herkesi aynı sayfada tutarak.</p>
+      </div>
+      <div class="bento">
+        <article class="wide sage">
+          <div>
+            <h3>Plan ile gerçekleşeni birlikte izlerim</h3>
+            <p>Kapsam, zaman, bütçe ve kaynaktaki sapmaları analiz eder; riskleri ve değişiklik taleplerini ilgili paydaşlarla ele alırım.</p>
           </div>
-          <dl>
-            <div class="row"><dt>Sürekli</dt><dd>Kapsam, risk, bağımlılık ve değişiklik takibi</dd><dd class="track daily" aria-hidden="true"></dd></div>
-            <div class="row"><dt>Her hafta</dt><dd>Üst yönetim durum raporu ve proje takvimi</dd><dd class="track weekly" aria-hidden="true"></dd></div>
-            <div class="row"><dt>Her ay</dt><dd>Efor verisinden hakediş raporuna</dd><dd class="track monthly" aria-hidden="true"></dd></div>
-            <div class="row"><dt>Yıl sonu</dt><dd>Müşteriyle fark mutabakatı</dd><dd class="track yearly" aria-hidden="true"></dd></div>
-          </dl>
-          <div class="today" aria-hidden="true" hidden><span>Bugün</span></div>
-        </div>
+          <figure>
+            <svg viewBox="0 0 440 210" aria-hidden="true">
+              <g class="grid"><path d="M0 40H440M0 95H440M0 150H440M0 205H440"/></g>
+              <clipPath id="bugune-kadar"><path d="M0 0H340V210H0Z"/></clipPath>
+              <path class="gap" clip-path="url(#bugune-kadar)" d="M4 198C80 186 120 146 180 139S262 130 290 108S322 88 340 78H436V18C310 60 240 94 190 121C140 148 90 178 4 196Z"/>
+              <path class="plan-line" d="M4 196C90 178 140 148 190 121S310 60 436 18"/>
+              <path class="real-line" d="M4 198C80 186 120 146 180 139S262 130 290 108S322 88 340 78"/>
+              <circle class="real-dot" cx="340" cy="78" r="7"/>
+            </svg>
+            <figcaption><span class="key plan-key">Plan</span><span class="key real-key">Gerçekleşen</span><span>Temsilî grafik</span></figcaption>
+          </figure>
+        </article>
+
+        <article>
+          <h3>Hakedişi uçtan uca yürütürüm</h3>
+          <ol class="steps">
+            <li>Ekiplerden efor verisi</li>
+            <li>Aylık hakediş raporu</li>
+            <li>Müşteriyle paylaşım</li>
+            <li>Yıl sonu mutabakatı</li>
+          </ol>
+        </article>
+
+        <article class="dark">
+          <h3>Üst yönetime her hafta net bir tablo</h3>
+          <p>Farklı proje yöneticilerinden gelen verileri tek durum raporunda ve proje takviminde birleştiririm.</p>
+          <div class="report" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </article>
+
+        <article class="wide teams">
+          <div>
+            <h3>Tarafları aynı hedefte buluştururum</h3>
+            <p>Farklı öncelikleri olan ekiplerin arasında koordinasyonu kurar, bağımlılıkları takip ederim.</p>
+          </div>
+          <ul>
+            <li>İş birimleri</li><li>Teknik ekipler</li><li>Müşteriler</li><li>Tedarikçiler</li>
+          </ul>
+        </article>
       </div>
     </section>
 
     <section class="section wrap" id="deneyim" aria-labelledby="deneyim-baslik">
-      <h2 id="deneyim-baslik">Deneyim</h2>
+      <div class="heading">
+        <h2 id="deneyim-baslik">Deneyimle şekillenen bir bakış açısı</h2>
+        <p>Savunma sanayii ve robotikten yazılım projelerine uzanan bir mühendislik yolu.</p>
+      </div>
 
       <article class="job">
-        <header>
+        <p class="when"><span class="now">Güncel</span><time datetime="2023-11">Kas 2023</time> – bugün</p>
+        <div>
           <h3>Innova</h3>
           <p class="role">Proje Yönetimi Uzman Yardımcısı</p>
-          <p class="when"><time datetime="2023-11">Kasım 2023</time> – bugün<br>Ankara</p>
-        </header>
-        <div class="job-body">
-          <p class="summary">Telekomünikasyon Çözümleri Proje Yönetim Ofisi’nde mWallet çekirdek platformu başta olmak üzere mPay, <span class="nowrap">e-Money</span> ve L2 Support projelerini yönetiyorum.</p>
-          <figure class="map">
-            <div class="map-core">mWallet</div>
-            <ul>
-              <li>OBP</li><li>VPOS</li><li>CRM</li><li>Loyalty</li>
-            </ul>
-            <figcaption>mWallet çekirdek sistem olduğu için ona bağlı sistemlerin ekipleriyle teknik ve operasyonel koordinasyonu sürekli yürütüyorum.</figcaption>
-          </figure>
-          <ul class="points">
-            <li>İş birimleri, teknik ekipler, müşteriler ve tedarikçilerle kapsam, zaman, bütçe ve kaynak planlarını yönetiyorum.</li>
-            <li>Planlanan ile gerçekleşen arasındaki sapmaları analiz ediyor; riskleri, bağımlılıkları ve değişiklik taleplerini ilgili paydaşlarla ele alıyorum.</li>
-            <li>Aylık hakedişi uçtan uca yürütüyorum: efor verisini topluyor, raporu hazırlayıp müşteriyle paylaşıyor, yıl sonu mutabakatını takip ediyorum.</li>
-            <li>Farklı proje yöneticilerinden gelen verileri birleştirip haftalık üst yönetim raporlarını hazırlıyorum.</li>
+          <p>Telekomünikasyon Çözümleri Proje Yönetim Ofisi’nde mWallet çekirdek platformu başta olmak üzere mPay, <span class="nowrap">e-Money</span> ve L2 Support projelerini yönetiyorum.</p>
+          <ul>
+            <li>Kapsam, zaman, bütçe ve kaynak planlarının yönetimi</li>
+            <li>Bağımlı sistemlerle sürekli teknik ve operasyonel koordinasyon</li>
+            <li>Aylık hakediş, efor raporlaması ve yıl sonu mutabakatı</li>
+            <li>Jira ile ilerleme takibi ve haftalık üst yönetim raporları</li>
           </ul>
         </div>
       </article>
 
       <article class="job">
-        <header>
+        <p class="when"><time datetime="2022-11">Kas 2022</time> – <time datetime="2023-05">May 2023</time></p>
+        <div>
           <h3>Mechsoft</h3>
           <p class="role">İş Analisti ve Teknik Danışman</p>
-          <p class="when"><time datetime="2022-11">Kasım 2022</time> – <time datetime="2023-05">Mayıs 2023</time><br>Ankara</p>
-        </header>
-        <div class="job-body">
-          <p class="summary">10’dan fazla ürün geliştirme sürecini gereksinim aşamasından canlıya geçişe kadar takip ettim.</p>
-          <ul class="points">
-            <li>Müşteri ihtiyaçlarını ve mevcut iş süreçlerini analiz edip gereksinimleri teknik ekiplere aktardım.</li>
-            <li>Tasarım, test, entegrasyon ve canlıya geçiş süreçlerinin koordinasyonunda görev aldım.</li>
-            <li>Canlı projelere teknik danışmanlık verdim.</li>
-          </ul>
+          <p>10’dan fazla ürün geliştirme sürecini gereksinim aşamasından canlıya geçişe kadar takip ettim. İş gereksinimlerini teknik ekiplere aktardım, canlı projelere teknik danışmanlık verdim.</p>
         </div>
       </article>
 
-      <div class="interns">
-        <article>
+      <article class="job">
+        <p class="when"><time datetime="2021-08">Ağu 2021</time> – <time datetime="2021-09">Eyl 2021</time></p>
+        <div>
           <h3>ASELSAN</h3>
-          <p class="role">Stajyer, <time datetime="2021-08">Ağustos</time> – <time datetime="2021-09">Eylül 2021</time></p>
+          <p class="role">Stajyer</p>
           <p>Lojistik destek, üretim, kalite kontrol ve bakım süreçlerini inceledim. Askeri haberleşme protokolleri ve NATO standartları üzerine teknik rapor hazırladım.</p>
-        </article>
-        <article>
+        </div>
+      </article>
+
+      <article class="job">
+        <p class="when"><time datetime="2021-07">Tem 2021</time> – <time datetime="2021-08">Ağu 2021</time></p>
+        <div>
           <h3>Intecro Robotics</h3>
-          <p class="role">Stajyer, <time datetime="2021-07">Temmuz</time> – <time datetime="2021-08">Ağustos 2021</time></p>
+          <p class="role">Stajyer</p>
           <p>Endüstriyel robotların programlama, test ve bakım süreçlerine destek verdim.</p>
-        </article>
+        </div>
+      </article>
+    </section>
+
+    <section class="band" id="yetkinlikler" aria-labelledby="yetkinlik-baslik">
+      <div class="wrap">
+        <div class="heading">
+          <h2 id="yetkinlik-baslik">İyi bir plan, doğru araçlar</h2>
+          <p>Mühendislik altyapısını disiplinli proje yönetimi ve açık iletişimle bir araya getiriyorum.</p>
+        </div>
+        <div class="skills">
+          <div><h3>Proje yönetimi</h3><ul><li>Zaman yönetimi</li><li>Bütçe takibi</li><li>Kaynak planlama</li><li>Paydaş yönetimi</li><li>Agile</li><li>Waterfall</li></ul></div>
+          <div><h3>Araçlar</h3><ul><li>Jira</li><li>Confluence</li><li>MS Project</li><li>MS Office</li><li>SAP</li></ul></div>
+          <div><h3>Teknik</h3><ul><li>SQL</li><li>C++</li><li>MATLAB</li><li>Swift</li></ul></div>
+        </div>
       </div>
     </section>
 
-    <section class="section wrap" id="yetkinlikler" aria-labelledby="yetkinlik-baslik">
-      <h2 id="yetkinlik-baslik">Yetkinlikler</h2>
-      <dl class="skills">
-        <div><dt>Proje yönetimi</dt><dd>Zaman yönetimi, bütçe takibi, kaynak planlama, paydaş yönetimi, Agile, Waterfall</dd></div>
-        <div><dt>Araçlar</dt><dd>Jira, Confluence, MS Project, MS Office, SAP</dd></div>
-        <div><dt>Teknik</dt><dd>SQL, C++, MATLAB, Swift</dd></div>
-      </dl>
-    </section>
-
-    <section class="section wrap" id="egitim" aria-labelledby="egitim-baslik">
-      <h2 id="egitim-baslik">Eğitim</h2>
-      <div class="education">
-        <div>
-          <h3>Aksaray Üniversitesi</h3>
-          <p>Elektrik-Elektronik Mühendisliği</p>
-        </div>
-        <div>
-          <h3>Sertifikalar</h3>
-          <ul>
-            <li>Scrum Master Sertifikasyon Eğitimi</li>
-            <li>İleri Proje Yönetimi</li>
-            <li>Çevik Proje Yönetimi</li>
-            <li>Proje ve Risk Yönetimi</li>
-            <li>Microsoft Project ile Proje Yönetimi</li>
-            <li>Projelerde Ekip ve Paydaş Yönetimi</li>
-            <li>Etkili İletişim Stratejileri</li>
-          </ul>
-        </div>
+    <section class="section wrap education" id="egitim" aria-labelledby="egitim-baslik">
+      <div>
+        <h2 id="egitim-baslik">Mühendislik temeli, sürekli gelişim</h2>
+        <p class="degree"><strong>Aksaray Üniversitesi</strong>Elektrik-Elektronik Mühendisliği</p>
+      </div>
+      <div>
+        <h3>Eğitimler ve sertifikalar</h3>
+        <ul>
+          <li>Scrum Master Sertifikasyon Eğitimi</li>
+          <li>İleri Proje Yönetimi</li>
+          <li>Çevik Proje Yönetimi</li>
+          <li>Proje ve Risk Yönetimi</li>
+          <li>Microsoft Project ile Proje Yönetimi</li>
+          <li>Projelerde Ekip ve Paydaş Yönetimi</li>
+          <li>Etkili İletişim Stratejileri</li>
+        </ul>
       </div>
     </section>
 
     <section class="contact" id="iletisim" aria-labelledby="iletisim-baslik">
-      <div class="wrap">
-        <div>
-          <h2 id="iletisim-baslik">Projenizi ya da ekibinizi konuşalım</h2>
-          <p>Yeni projeler, iş fırsatları ve fikir alışverişi için yazabilirsiniz.</p>
-          <p class="email"><a href="mailto:eem.dogukancetin@gmail.com">eem.dogukancetin@gmail.com</a></p>
-          <div class="actions">
-            <button class="button quiet js-only" type="button" data-copy="eem.dogukancetin@gmail.com">Adresi kopyala</button>
-            <a class="button quiet" href="https://www.linkedin.com/in/dogukanxcetin" target="_blank" rel="noopener">LinkedIn</a>
-          </div>
-          <p class="status" role="status" data-copy-status></p>
+      <div>
+        <h2 id="iletisim-baslik">Bir sonraki adımı <em>birlikte planlayalım.</em></h2>
+        <p>Yeni projeler, iş fırsatları ya da fikir alışverişi için yazabilirsiniz.</p>
+      </div>
+      <div class="contact-links">
+        <a class="email" href="mailto:eem.dogukancetin@gmail.com">eem.dogukancetin@gmail.com</a>
+        <div class="actions">
+          <button class="button quiet" type="button" data-copy="eem.dogukancetin@gmail.com" hidden>Adresi kopyala</button>
+          <a class="button quiet" href="https://www.linkedin.com/in/dogukanxcetin" target="_blank" rel="noopener">LinkedIn</a>
         </div>
-
-        <!-- data-endpoint boşken form, ziyaretçinin e-posta uygulamasında taslak açar.
-             Formspree gibi bir servisin adresi yazılırsa mesaj doğrudan gönderilir. Bkz. README. -->
-        <form class="js-only" data-endpoint="" novalidate>
-          <div class="field">
-            <label for="ad">Adınız</label>
-            <input id="ad" name="name" autocomplete="name" required maxlength="100" aria-describedby="ad-hata">
-            <p class="error" id="ad-hata"></p>
-          </div>
-          <div class="field" data-direct-only>
-            <label for="eposta">E-posta adresiniz</label>
-            <input id="eposta" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="eposta-hata">
-            <p class="error" id="eposta-hata"></p>
-          </div>
-          <div class="field">
-            <label for="mesaj">Mesajınız</label>
-            <textarea id="mesaj" name="message" rows="5" required maxlength="1500" aria-describedby="mesaj-hata"></textarea>
-            <p class="error" id="mesaj-hata"></p>
-          </div>
-          <input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="button" type="submit">Mesajı gönder</button>
-          <p class="status" role="status" data-form-status></p>
-        </form>
+        <p class="status" role="status"></p>
       </div>
     </section>
   </main>
 
   <footer class="wrap">
-    <p>© <span data-year>2026</span> Doğukan Çetin</p>
+    <p>© <span data-year>2026</span> Doğukan Çetin, Ankara</p>
     <a href="#top">Başa dön</a>
   </footer>
 </body>
